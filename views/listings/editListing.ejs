@@ -1,0 +1,131 @@
+<% layout("layouts/boilerplate") %>
+<a href="/listings" class="btn btn-secondary mt-3">
+  <i class="fa fa-arrow-left"></i>
+</a>
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+    <h3>Edit The Listing here!</h3>
+
+    <form
+      method="POST"
+      action="/listings/<%= listings._id %>?_method=PUT"
+      class="needs-validation"
+      novalidate
+      enctype="multipart/form-data"
+    >
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input
+          type="text"
+          id="title"
+          name="listings[title]"
+          value="<%= listings.title %>"
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Title looks good!</div>
+        <div class="invalid-feedback">Give a good Title!</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          id="description"
+          name="listings[description]"
+          class="form-control"
+          required
+        >
+<%= listings.description.trim() %></textarea
+        >
+        <div class="valid-feedback">Great Description!</div>
+        <div class="invalid-feedback">Short description needed!😡</div>
+      </div>
+
+      <div class="mb-3">
+        Original Image <br />
+        <img src="<%= lowQualityPreview %>" alt="" />
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload New Image</label>
+        <input
+          type="file"
+          id="image"
+          name="listings[image]"
+          class="form-control"
+        />
+      </div>
+
+      <!-- price and dkhfsd -->
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">Price</label>
+          <input
+            type="number"
+            id="price"
+            name="listings[price]"
+            value="<%= listings.price %>"
+            class="form-control"
+            required
+          />
+          <div class="valid-feedback">uooo!</div>
+          <div class="invalid-feedback">Valid price please!</div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="category" class="form-label">Category:</label>
+<select name="listings[category]" id="category" class="form-control" required>
+  <option value="">Select Category</option>
+  <option value="Trending" <%= listings.category === "Trending" ? 'selected' : '' %>>Trending</option>
+  <option value="Rooms" <%= listings.category === "Rooms" ? 'selected' : '' %>>Rooms</option>
+  <option value="Iconic Cities" <%= listings.category === "Iconic Cities" ? 'selected' : '' %>>Iconic Cities</option>
+  <option value="Mountains" <%= listings.category === "Mountains" ? 'selected' : '' %>>Mountains</option>
+  <option value="Castles" <%= listings.category === "Castles" ? 'selected' : '' %>>Castles</option>
+  <option value="Pools" <%= listings.category === "Pools" ? 'selected' : '' %>>Pools</option>
+  <option value="Camping" <%= listings.category === "Camping" ? 'selected' : '' %>>Camping</option>
+  <option value="Snowy" <%= listings.category === "Snowy" ? 'selected' : '' %>>Snowy</option>
+  <option value="Island" <%= listings.category === "Island" ? 'selected' : '' %>>Island</option>
+  <option value="Cruise" <%= listings.category === "Cruise" ? 'selected' : '' %>>Cruise</option>
+</select>
+
+
+          <div class="valid-feedback">Cool</div>
+          <div class="invalid-feedback">Valid Category please!</div>
+        </div>
+      </div>
+<!-- end -->
+
+<!-- location and country -->
+      <div class="row">
+        <div class="mb-3 col-md-4">
+           <label for="location" class="form-label">Location</label>
+        <input
+          type="text"
+          id="location"
+          name="listings[location]"
+          value="<%= listings.location %>"
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Nice Location😉</div>
+        <div class="invalid-feedback">Valid Location please!</div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="country" class="form-label">Country</label>
+          <input
+            type="text"
+            id="country"
+            name="listings[country]"
+            value="<%= listings.country %>"
+            class="form-control"
+            required
+          />
+          <div class="valid-feedback">Amazing Country</div>
+          <div class="invalid-feedback">Valid Country please!</div>
+        </div>
+      </div>
+      <button class="btn btn-dark edit-btn mb-3">Edit</button>
+    </form>
+  </div>
+</div>
